@@ -11,6 +11,17 @@ import time
 
 import ia_assistant as ia
 
+# =========================================================
+# FICHIERS ET CONTACTS
+# =========================================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CV_FILE = os.path.join(BASE_DIR, "CV_K_Dadjo_M_Serge_Architecte_IA.pdf")
+
+PHONE = "+225 07 09 39 14 66"
+WHATSAPP = "+225 07 09 39 14 66"
+EMAIL = "sergeokoffi11@gmail.com"
+
 
 
 # =========================================================
@@ -22,7 +33,7 @@ st.set_page_config(
 
     page_title="K. Dadjo M. Serge | AI Engineer",
 
-    page_icon="🤖",
+    page_icon="",
 
     layout="wide"
 
@@ -70,48 +81,6 @@ def load_css():
 
 load_css()
 
-# =========================================================
-# CORRECTION AFFICHAGE STREAMLIT CLOUD
-# Empêche le CSS du portfolio de modifier la hauteur du header
-# natif de Streamlit et supprime le grand espace blanc supérieur.
-# =========================================================
-st.markdown("""
-<style>
-/* Header natif Streamlit : aucun espace vertical inutile */
-header[data-testid="stHeader"] {
-    height: 0 !important;
-    min-height: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Masquer les contrôles Streamlit de la barre supérieure
-   pour conserver l'aspect d'un vrai portfolio */
-header[data-testid="stHeader"] > div {
-    display: none !important;
-}
-
-/* Supprimer l'espace ajouté au-dessus du contenu */
-[data-testid="stAppViewContainer"] .main .block-container {
-    padding-top: 0.75rem !important;
-}
-
-/* Évite qu'une règle CSS générique 'header' du style.css
-   recrée une grande zone blanche */
-[data-testid="stHeader"] {
-    max-height: 0 !important;
-    overflow: hidden !important;
-}
-
-/* Pied de page Streamlit invisible */
-footer {
-    visibility: hidden !important;
-    height: 0 !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
 
 
 
@@ -133,15 +102,15 @@ if "messages" not in st.session_state:
             "content":
 
 """
-👋 Bonjour, je suis **SergeBot AI** 🤖
+ Bonjour, je suis **SergeBot AI** 
 
 Posez-moi vos questions sur :
 
-🚀 Les projets réalisés
+ Les projets réalisés
 
-🧠 Les compétences techniques
+ Les compétences techniques
 
-💼 Les solutions IA proposées
+ Les solutions IA proposées
 
 Je suis à votre écoute.
 """
@@ -168,19 +137,12 @@ st.markdown(
 
 """
 <div class="navbar">
-
-
-<span>🏠 Accueil</span>
-
-<span>🚀 Projets</span>
-
-<span>🧠 Expertise</span>
-
-<span>🤖 SergeBot</span>
-
-<span>📞 Contact</span>
-
-
+<span>Accueil</span>
+<span>Projets</span>
+<span>Expertise</span>
+<span>CV</span>
+<span>SergeBot</span>
+<span>Contact</span>
 </div>
 """,
 
@@ -213,46 +175,22 @@ with left:
 
 """
 <div class="hero">
-
-
 <span class="hero-badge">
-
-🟢 Disponible pour projets IA & logiciels
-
+ Disponible pour projets IA & logiciels
 </span>
-
 <h1>
-
 K. Dadjo M. Serge
-
 </h1>
-
 <h2 class="hero-role">
-
-Ingénieur Logiciel  
+Ingénieur Logiciel
 <br>
 Architecte IA • Développeur Python
-
 </h2>
-
-
-
 <p class="hero-description">
-
-Je conçois et développe des solutions numériques intelligentes
-combinant ingénierie logicielle, intelligence artificielle
-et automatisation avancée.
-
-<br><br>
-
-Je transforme des idées complexes en architectures robustes,
-applications métiers performantes et systèmes IA capables
-d'améliorer les processus des entreprises.
-
+Je conçois des solutions IA et logicielles sur mesure —
+des architectures robustes aux applications métier qui
+font vraiment gagner du temps aux entreprises.
 </p>
-
-
-
 </div>
 """,
 
@@ -264,7 +202,7 @@ unsafe_allow_html=True
 
 
     st.markdown(
-        "### 🚀 Solutions que je développe"
+        "###  Solutions que je développe"
     )
 
 
@@ -276,112 +214,174 @@ unsafe_allow_html=True
     with c1:
 
 
-        st.success("🤖 Agents IA autonomes")
+        st.success(" Agents IA autonomes")
 
-        st.success("🐍 Applications Python")
+        st.success(" Applications Python")
 
-        st.success("🌐 Applications Web")
+        st.success(" Applications Web")
 
 
 
     with c2:
 
 
-        st.success("📊 ERP & logiciels métier")
+        st.success(" ERP & logiciels métier")
 
         st.success("⚙️ Automatisation")
 
-        st.success("🧠 Intelligence Artificielle")
+        st.success(" Intelligence Artificielle")
 
 
 
     cv,contact = st.columns(2)
 
-
-
     with cv:
 
+        if os.path.exists(CV_FILE):
 
-        st.button(
+            with open(CV_FILE, "rb") as cv_file:
 
-            "📄 Télécharger CV",
+                st.download_button(
+                    "Télécharger mon CV",
+                    data=cv_file.read(),
+                    file_name="CV_K_Dadjo_M_Serge_Architecte_IA.pdf",
+                    mime="application/pdf",
+                    use_container_width=True,
+                    key="cv_download_hero"
+                )
 
-            use_container_width=True
+        else:
 
-        )
-
-
+            st.info(
+                "Ajoutez CV_K_Dadjo_M_Serge_Architecte_IA.pdf dans le même dossier que app.py."
+            )
 
     with contact:
 
-
-        st.button(
-
-            "💬 Contact",
-
+        st.link_button(
+            "Me contacter sur WhatsApp",
+            "https://wa.me/2250709391466",
             use_container_width=True
-
         )
-
-
 
 with right:
 
-    if os.path.exists("photo_serge.JPG"):
+    if os.path.exists("photo_serge.jpg"):
 
         st.image(
-            "photo_serge.JPG",
+            "photo_serge.jpg",
             use_container_width=True
         )
 
     else:
 
         st.info(
-            "Ajoutez photo_serge.JPG"
+            "Ajoutez photo_serge.jpg"
         )
 
     st.markdown(
     """
     <div class="card">
-
     <h3>
-    👨‍💻 Profil technique
+    ‍ Profil technique
     </h3>
-
     <p>
-
-    🐍 Python
-
+     Python
     <br>
-
     ⚙️ C / C++
-
     <br>
-
-    🌐 PHP
-
+     PHP
     <br>
-
-    🗄️ MySQL
-
+    ️ MySQL
     <br>
-
-    🧠 LangChain
-
+     LangChain
     <br>
-
-    🤖 Agents IA
-
+     Agents IA
     <br>
-
-    🚀 Développement IA
-
+     Développement IA
     </p>
-
     </div>
-    """,
+""",
     unsafe_allow_html=True
     )
+# =========================================================
+# CV & CONTACT
+# =========================================================
+
+st.markdown(
+"""
+<div class="section">
+CV & Contact
+</div>
+""",
+unsafe_allow_html=True
+)
+
+cv_col, contact_col = st.columns(2)
+
+with cv_col:
+
+    st.markdown(
+    """
+    <div class="card">
+        <h3>Mon profil professionnel</h3>
+        <p>
+        Ingénieur Logiciel & Architecte IA, développeur indépendant spécialisé
+        dans les logiciels, applications Web, solutions IA, automatisation,
+        architectures multi-agents et applications métier.
+        </p>
+        <p>
+        Le CV présente les projets réalisés, les compétences techniques,
+        la formation et la certification.
+        </p>
+    </div>
+""",
+    unsafe_allow_html=True
+    )
+
+    if os.path.exists(CV_FILE):
+
+        with open(CV_FILE, "rb") as cv_file:
+
+            st.download_button(
+                "Télécharger mon CV",
+                data=cv_file.read(),
+                file_name="CV_K_Dadjo_M_Serge_Architecte_IA.pdf",
+                mime="application/pdf",
+                use_container_width=True,
+                key="cv_download_section"
+            )
+
+    else:
+
+        st.warning(
+            "Le fichier CV_K_Dadjo_M_Serge_Architecte_IA.pdf doit être placé dans le même dossier que app.py."
+        )
+
+with contact_col:
+
+    st.markdown(
+    f"""
+    <div class="card">
+        <h3>Contact</h3>
+        <p><strong>Téléphone :</strong> {PHONE}</p>
+        <p><strong>WhatsApp :</strong> {WHATSAPP}</p>
+        <p><strong>Email :</strong> {EMAIL}</p>
+        <p>Disponible pour projets IA, logiciels, applications Web,
+        applications mobiles et solutions d'entreprise.</p>
+    </div>
+""",
+    unsafe_allow_html=True
+    )
+
+    st.link_button(
+        "Discuter sur WhatsApp",
+        "https://wa.me/2250709391466",
+        use_container_width=True,
+        key="whatsapp_contact_section"
+    )
+
+
 # =========================================================
 # DOMAINES D'EXPERTISE
 # =========================================================
@@ -391,9 +391,7 @@ st.markdown(
 
 """
 <div class="section">
-
-👨‍💻 Domaines d'expertise
-
+‍ Domaines d'expertise
 </div>
 """,
 
@@ -411,7 +409,7 @@ expertises = [
 
 
 (
-"🤖 Intelligence Artificielle",
+" Intelligence Artificielle",
 
 "LLM, Agents IA, automatisation intelligente et assistants métiers."
 ),
@@ -425,7 +423,7 @@ expertises = [
 
 
 (
-"🌐 Solutions Entreprises",
+" Solutions Entreprises",
 
 "ERP, Data, applications professionnelles et digitalisation."
 )
@@ -450,22 +448,12 @@ for col,data in zip(
 
 f"""
 <div class="card">
-
-
 <h3>
-
 {data[0]}
-
 </h3>
-
-
 <p>
-
 {data[1]}
-
 </p>
-
-
 </div>
 """,
 
@@ -485,9 +473,7 @@ st.markdown(
 
 """
 <div class="section">
-
-🚀 Projets réalisés
-
+ Projets réalisés
 </div>
 """,
 
@@ -501,7 +487,7 @@ projects = [
 
 
 (
-"🤖 Chef d'Orchestre IA",
+" Chef d'Orchestre IA",
 
 "Multi-Agent",
 
@@ -513,7 +499,7 @@ projects = [
 
 
 (
-"📞 Agent WhatsApp IA",
+" Agent WhatsApp IA",
 
 "Automatisation",
 
@@ -525,7 +511,7 @@ projects = [
 
 
 (
-"📊 Dashboard Data IA",
+" Dashboard Data IA",
 
 "Business Intelligence",
 
@@ -569,39 +555,18 @@ for index,project in enumerate(projects):
 
 f"""
 <div class="project">
-
-
 <span class="tag">
-
 {project[1]}
-
 </span>
-
-
-
 <h3>
-
 {project[0]}
-
 </h3>
-
-
-
 <p>
-
 {project[2]}
-
 </p>
-
-
-
 <p class="tech">
-
-🛠️ {project[3]}
-
+️ {project[3]}
 </p>
-
-
 </div>
 """,
 
@@ -621,9 +586,7 @@ st.markdown(
 
 """
 <div class="section">
-
-🧠 Stack technique
-
+ Stack technique
 </div>
 """,
 
@@ -644,30 +607,16 @@ with x:
 
 """
 <div class="card">
-
-
 <h3>
-
-💻 Développement
-
+ Développement
 </h3>
-
-
-🐍 Python
-
+ Python
 <br>
-
 ⚙️ C / C++
-
 <br>
-
-🌐 PHP
-
+ PHP
 <br>
-
-🎨 HTML CSS
-
-
+ HTML CSS
 </div>
 """,
 
@@ -684,30 +633,16 @@ with y:
 
 """
 <div class="card">
-
-
 <h3>
-
-🤖 Intelligence Artificielle
-
+ Intelligence Artificielle
 </h3>
-
-
-🧠 LLM
-
+ LLM
 <br>
-
-🤖 Agents IA
-
+ Agents IA
 <br>
-
-🔗 LangChain
-
+ LangChain
 <br>
-
-✍️ Prompt Engineering
-
-
+️ Prompt Engineering
 </div>
 """,
 
@@ -724,30 +659,16 @@ with z:
 
 """
 <div class="card">
-
-
 <h3>
-
-📊 Data & Systèmes
-
+ Data & Systèmes
 </h3>
-
-
-🗄️ MySQL
-
+️ MySQL
 <br>
-
-🐼 Pandas
-
+ Pandas
 <br>
-
-🔌 API
-
+ API
 <br>
-
-🏗️ Architecture Logicielle
-
-
+️ Architecture Logicielle
 </div>
 """,
 
@@ -763,7 +684,7 @@ unsafe_allow_html=True
 
 st.markdown("""
 <div class="section">
-🤖 Discutez avec SergeBot AI
+ Discutez avec SergeBot AI
 </div>
 """, unsafe_allow_html=True)
 
@@ -777,40 +698,23 @@ st.markdown("""
 
 st.markdown("""
 <div class="sergebot-container">
-
 <div class="sergebot-header">
-
 <div class="sergebot-title">
-
 <div class="robot-icon">
-🤖
 </div>
-
 <div>
-
 <h2>SergeBot AI</h2>
-
 <p>Votre assistant IA personnel</p>
-
 </div>
-
 </div>
-
 <div class="online">
-
-🟢 En ligne
-
+ En ligne
 </div>
-
 </div>
-
 <div class="typing-message">
-
-✨ Posez-moi vos questions sur Serge, ses projets,
+ Posez-moi vos questions sur Serge, ses projets,
 ses compétences ou ses services.
-
 </div>
-
 </div>
 """, unsafe_allow_html=True)
 
@@ -821,24 +725,22 @@ ses compétences ou ses services.
 
 st.markdown("""
 <div class="quick-title">
-
-💡 Questions rapides
-
+ Questions rapides
 </div>
 """, unsafe_allow_html=True)
 
 questions = [
 
-("👨‍💻 Qui est Serge ?",
+("‍ Qui est Serge ?",
 "Qui est K. Dadjo M. Serge ?"),
 
-("🚀 Projets",
+(" Projets",
 "Présente-moi tes projets."),
 
-("💼 Services",
+(" Services",
 "Quels services proposes-tu ?"),
 
-("🧠 Technologies",
+(" Technologies",
 "Quelles technologies maîtrises-tu ?")
 
 ]
@@ -871,17 +773,11 @@ for msg in st.session_state.messages:
         st.markdown(
             f"""
 <div class="chat-message bot-message">
-
-<div class="avatar">🤖</div>
-
+<div class="avatar"></div>
 <div class="message-content">
-
 <strong>SergeBot AI</strong>
-
 <p>{msg["content"]}</p>
-
 </div>
-
 </div>
 """,
             unsafe_allow_html=True,
@@ -892,17 +788,11 @@ for msg in st.session_state.messages:
         st.markdown(
             f"""
 <div class="chat-message user-message">
-
-<div class="avatar">👤</div>
-
+<div class="avatar"></div>
 <div class="message-content">
-
 <strong>Vous</strong>
-
 <p>{msg["content"]}</p>
-
 </div>
-
 </div>
 """,
             unsafe_allow_html=True,
@@ -915,7 +805,7 @@ for msg in st.session_state.messages:
 # =========================================================
 
 question = st.chat_input(
-    "💬 Posez votre question à SergeBot AI..."
+    " Posez votre question à SergeBot AI..."
 )
 
 
@@ -965,7 +855,7 @@ if st.session_state.get("ask_ai",False):
 
     with st.spinner(
 
-        "🤖 SergeBot réfléchit..."
+        " SergeBot réfléchit..."
 
     ):
 
@@ -1000,37 +890,16 @@ if st.session_state.get("ask_ai",False):
 
 f"""
 <div class="chat-message bot-message">
-
-
 <div class="avatar">
-
-🤖
-
 </div>
-
-
-
 <div class="message-content">
-
-
 <strong>
-
 SergeBot AI
-
 </strong>
-
-
-
 <p>
-
 {texte}▌
-
 </p>
-
-
 </div>
-
-
 </div>
 """,
 
@@ -1076,99 +945,47 @@ st.markdown(
 
 """
 <div class="footer">
-
-
 <h3>
-
-🤖 SergeBot AI
-
+ SergeBot AI
 </h3>
-
-
-
 <div class="footer-line">
-
-
-
 <span>
-👨‍💻 K. Dadjo M. Serge
+‍ K. Dadjo M. Serge
 </span>
-
-
-
 <span>
-🤖 AI Engineer
+ AI Engineer
 </span>
-
-
-
 <span>
-🐍 Python
+ Python
 </span>
-
-
-
 <span>
 ⚙️ C / C++
 </span>
-
-
-
 <span>
-🌐 PHP
+ PHP
 </span>
-
-
-
 <span>
-🗄️ MySQL
+️ MySQL
 </span>
-
-
-
 <span>
-🧠 LangChain
+ LangChain
 </span>
-
-
-
 <span>
-🚀 Agents IA
+ Agents IA
 </span>
-
-
-
 <span>
-📧 sergeokoffi11@gmail.com
+ sergeokoffi11@gmail.com
 </span>
-
-
-
 <span>
-🐙 GitHub
+ WhatsApp : +225 07 09 39 14 66
 </span>
-
-
-
 <span>
-💼 Disponible pour missions
+ Disponible pour projets IA & logiciels
 </span>
-
-
-
 </div>
-
-
-
-
 <div class="copyright">
-
 © 2026 SergeBot AI Portfolio
-
 </div>
-
-
-
 </div>
 """,
 
