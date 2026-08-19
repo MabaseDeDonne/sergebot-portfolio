@@ -330,7 +330,7 @@ with right:
     if os.path.exists("photo_serge.jpg"):
 
         st.image(
-            "photo_serge.jpg",
+            "photo_serge.JPG",
             use_container_width=True
         )
 
