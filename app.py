@@ -327,7 +327,7 @@ unsafe_allow_html=True
 
 with right:
 
-    if os.path.exists("photo_serge.jpg"):
+    if os.path.exists("photo_serge.JPG"):
 
         st.image(
             "photo_serge.JPG",
