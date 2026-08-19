@@ -337,7 +337,7 @@ with right:
     else:
 
         st.info(
-            "Ajoutez photo_serge.jpg"
+            "Ajoutez photo_serge.JPG"
         )
 
     st.markdown(
