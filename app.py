@@ -266,17 +266,17 @@ unsafe_allow_html=True
 
 with right:
 
-    if os.path.exists("photo_serge.jpg"):
+    if os.path.exists("photo_serge.JPG"):
 
         st.image(
-            "photo_serge.jpg",
+            "photo_serge.JPG",
             use_container_width=True
         )
 
     else:
 
         st.info(
-            "Ajoutez photo_serge.jpg"
+            "Ajoutez photo_serge.JPG"
         )
 
     st.markdown(
